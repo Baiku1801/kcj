@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrene - Hậu Duệ Ký Ức | Honkai: Star Rail</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập font Inter cho toàn bộ trang */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d1117; /* Màu nền tối */
+        }
+        /* Style cho hình nền - Placeholder cho chủ đề Băng/Ký Ức */
+        .bg-cyrene {
+            background-image: url('honkai-star-rail-build-cyrene-2.jpg');
+            background-size: cover;
+            background-attachment: fixed; /* Hiệu ứng parallax nhẹ */
+            background-position: center;
+        }
+        /* Style cho thanh điều hướng */
+        .nav-link:hover {
+            color: #b3d9ff;
+            transform: scale(1.05);
+        }
+        /* Hiệu ứng đổ bóng cho các block nội dung */
+        .content-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a202c;
+        }
+    </style>
+</head>
+<body class="bg-cyrene text-gray-100">
+
+    <!-- Thanh Menu (Navigation Bar) -->
+    <nav class="sticky top-0 z-50 bg-black bg-opacity-70 backdrop-blur-md shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 text-2xl font-bold text-blue-300">
+                    CYRENE <span class="text-white text-sm font-normal">| HSR</span>
+                </div>
+                <!-- Menu trên Desktop -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#gioi-thieu" class="nav-link text-white transition duration-300 px-3 py-2 rounded-md text-sm font-medium">Giới Thiệu</a>
+                        <a href="#ky-nang" class="nav-link text-white transition duration-300 px-3 py-2 rounded-md text-sm font-medium">Kỹ Năng</a>
+                        <a href="#media" class="nav-link text-white transition duration-300 px-3 py-2 rounded-md text-sm font-medium">Media</a>
+                        <a href="#thao-luan" class="nav-link text-white transition duration-300 px-3 py-2 rounded-md text-sm font-medium">Thảo Luận</a>
+                    </div>
+                </div>
+                <!-- Nút Menu trên Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Mobile (Ẩn mặc định) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#gioi-thieu" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Giới Thiệu</a>
+                <a href="#ky-nang" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Kỹ Năng</a>
+                <a href="#media" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Media</a>
+                <a href="#thao-luan" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Thảo Luận</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-16">
+
+        <!-- Phần 1: Giới Thiệu Chung & Bố Cục 2 Cột -->
+        <section id="gioi-thieu" class="content-card p-6 md:p-10 rounded-xl bg-gray-900 bg-opacity-80">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-400 mb-6 border-b-2 border-blue-500 pb-2">
+                Cyrene - Hậu Duệ Ký Ức
+            </h1>
+            
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <!-- Cột 1: Hình ảnh nhân vật (Placeholder) -->
+                <div class="md:col-span-1 rounded-lg overflow-hidden shadow-2xl">
+                    <img src="cyrene-is-so-beatiful-v0-xl83dv3kd2of1.webp" 
+                         alt="[Hình ảnh Cyrene trong Honkai: Star Rail]" 
+                         class="w-full h-auto object-cover transition duration-500 hover:scale-105"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x600/526D82/DDE6ED?text=Cyrene+Placeholder';">
+                    <p class="text-xs text-center p-2 bg-gray-800 italic">
+                    </p>
+                </div>
+
+                <!-- Cột 2 & 3: Thông tin chi tiết -->
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Giới thiệu chữ -->
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Cyrene là nhân vật 5 sao giới hạn thuộc hệ **Băng** (Ice) và đi theo vận mệnh **Ký Ức** (Remembrance), được biết đến với vai trò Hỗ Trợ (Support) độc đáo. Cô là một trong những cá nhân quan trọng liên quan đến cốt truyện của hành tinh Amphoreus.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Bộ kỹ năng của Cyrene tập trung vào việc tạo và quản lý điểm **Hồi Ức** (Recollection) để kích hoạt Tuyệt Kỹ (Ultimate) mạnh mẽ. Khác biệt lớn nhất của Cyrene là khả năng cung cấp các buff chuyên biệt, tối ưu hóa sức mạnh cho các nhân vật đồng đội thuộc phe **Hậu Duệ Chrysos**.
+                    </p>
+
+                    <!-- Danh sách (List) -->
+                    <h3 class="text-2xl font-semibold text-blue-300 mt-4">Điểm nổi bật của Cyrene:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li>**Hỗ trợ độc quyền:** Cung cấp buff riêng biệt cho các nhân vật Amphoreus (Hậu Duệ Chrysos).</li>
+                        <li>**Tái tạo năng lượng:** Tuyệt Kỹ đầu tiên có khả năng nạp đầy năng lượng cho toàn đội.</li>
+                        <li>**Tăng sát thương toàn đội:** Cung cấp chỉ số Tăng Sát Thương (DMG Bonus) thụ động dựa trên Tốc Độ (SPD).</li>
+                        <li>**Cơ chế Memosprite:** Triệu hồi Linh Hồn Ký Ức (Memosprite) Demiurge để hỗ trợ chiến đấu và buff team.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 2: Kỹ Năng & Bảng (Table) -->
+        <section id="ky-nang" class="content-card p-6 md:p-10 rounded-xl bg-gray-900 bg-opacity-80">
+            <h2 class="text-3xl font-bold text-blue-400 mb-6 border-b-2 border-blue-500 pb-2">
+                Tổng quan Bộ Kỹ Năng (Level 10)
+            </h2>
+            
+            <!-- Bảng (Table) -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700 rounded-lg overflow-hidden">
+                    <thead class="bg-blue-900 bg-opacity-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-blue-300">
+                                Kỹ Năng
+                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-blue-300">
+                                Loại
+                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-blue-300">
+                                Tóm Tắt Hiệu Ứng
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-gray-800 divide-y divide-gray-700">
+                        <tr class="hover:bg-gray-700 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">Đánh Thường (Thường/Cường Hóa)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Đơn Mục Tiêu / Khu Vực</td>
+                            <td class="px-6 py-4 text-sm text-gray-300">Tạo 1-3 điểm Hồi Ức. Bản cường hóa gây Sát Thương Băng lên toàn bộ kẻ địch.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">Chiến Kỹ (Bloom, Elysium of Beyond)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Hỗ Trợ / Khu Vực</td>
+                            <td class="px-6 py-4 text-sm text-gray-300">Tạo 3 điểm Hồi Ức và triển khai **Kết Giới** gây Sát Thương Chuẩn phụ thêm khi đồng minh tấn công.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">Tuyệt Kỹ (Verse ◦ Vow ∞)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Triệu Hồi / Hỗ Trợ</td>
+                            <td class="px-6 py-4 text-sm text-gray-300">Lần đầu: Triệu hồi Memosprite Demiurge, nạp đầy Năng lượng cho toàn đội và cường hóa Cyrene vĩnh viễn.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700 transition duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">Thiên Phú</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Bị Động</td>
+                            <td class="px-6 py-4 text-sm text-gray-300">Tăng Sát Thương toàn đội, tạo Hồi Ức khi đồng minh có buff "Tương Lai" hành động.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Phần 3: Media (Hình ảnh, Video, Audio) -->
+        <section id="media" class="content-card p-6 md:p-10 rounded-xl bg-gray-900 bg-opacity-80 space-y-8">
+            <h2 class="text-3xl font-bold text-blue-400 mb-6 border-b-2 border-blue-500 pb-2">
+                Trailer
+            </h2>
+
+            <!-- Video (Placeholder) -->
+            <div>
+                <h3 class="text-2xl font-semibold text-white mb-3">Video Trailer Giới Thiệu</h3>
+                <div class="aspect-w-16 aspect-h-9 w-full rounded-lg overflow-hidden shadow-xl">
+                    <!-- Sử dụng iframe để nhúng video YouTube (placeholder) -->
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/CRAuK8T6Xis?si=fvVeYvAOf8rysqfe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2 italic text-center">
+                </p>
+            </div>
+        </section>
+
+        <!-- Phần 4: Form Thảo Luận/Đánh Giá -->
+        <section id="thao-luan" class="content-card p-6 md:p-10 rounded-xl bg-gray-900 bg-opacity-80">
+            <h2 class="text-3xl font-bold text-blue-400 mb-6 border-b-2 border-blue-500 pb-2">
+                Gửi Đánh Giá và Bình Luận
+            </h2>
+            
+            <!-- Form -->
+            <form action="#" method="POST" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Tên Người Chơi:</label>
+                    <input type="text" id="name" name="name" required
+                           class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+                           placeholder="Nhập tên của bạn">
+                </div>
+                <div>
+                    <label for="rating" class="block text-sm font-medium text-gray-300 mb-1">Đánh Giá (1-5 Sao):</label>
+                    <select id="rating" name="rating" required
+                            class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                        <option value="">Chọn số sao</option>
+                        <option value="5">5 Sao (Tuyệt vời)</option>
+                        <option value="4">4 Sao (Rất tốt)</option>
+                        <option value="3">3 Sao (Tốt)</option>
+                        <option value="2">2 Sao (Khá)</option>
+                        <option value="1">1 Sao (Kém)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="comment" class="block text-sm font-medium text-gray-300 mb-1">Nội dung Bình luận:</label>
+                    <textarea id="comment" name="comment" rows="4" required
+                              class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-blue-500 focus:border-blue-500 transition duration-150"
+                              placeholder="Chia sẻ cảm nhận của bạn về Cyrene..."></textarea>
+                </div>
+                <button type="submit" 
+                        class="w-full md:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    Gửi Bình Luận
+                </button>
+                <div id="form-message" class="mt-4 hidden p-3 rounded-lg bg-green-900 text-green-300">
+                    Bình luận của bạn đã được gửi thành công! 
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-70 mt-12 py-6 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Honkai: Star Rail Fan Page | Nội dung giới thiệu Cyrene</p>
+            <p class="text-xs mt-2">Được tạo ra với mục đích minh họa các thành phần web.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Javascript cho chức năng Menu Mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Javascript cho chức năng Form submission (chỉ hiển thị thông báo, không gửi thật)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageBox = document.getElementById('form-message');
+            messageBox.classList.remove('hidden');
+            
+            // Xóa form sau khi gửi (giả lập)
+            setTimeout(() => {
+                this.reset();
+                messageBox.classList.add('hidden');
+            }, 3000);
+        });
+
+        // Tự động đóng menu mobile khi click vào link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
